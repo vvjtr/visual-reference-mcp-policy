@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual Reference MCP 隐私政策 · 白云之外</title>
+<meta name="description" content="白云之外的 Visual Reference MCP 隐私政策。">
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; font: 1rem/1.8 system-ui, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: clamp(1.25rem,6vw,4rem); }
+h1 { font-size: clamp(1.65rem,4.6vw,2.35rem); line-height: 1.25; margin: 0 0 1rem; }
+h2 { font-size: 1.2rem; line-height: 1.5; margin: 2rem 0 .65rem; }
+p, ul { margin: 0 0 1rem; }
+li + li { margin-top: .5rem; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid GrayText; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="privacy">Visual Reference MCP 隐私政策</h1>
+<p>运营主体为白云之外。隐私联系邮箱为 maohaizi18@gmail.com。生效日期为 2026 年 11 月 30 日。</p>
+<h2>适用范围</h2>
+<p>Visual Reference MCP 是供账号持有人本人使用的只读连接器。它通过 Pinterest 的 OAuth 授权和官方 API，按需把画板中的参考图片带入 OpenAI Codex 会话，用于比较界面布局、字体、色彩和其他设计特征，并返回原始 Pin 链接。</p>
+<h2>处理的数据</h2>
+<ul>
+<li>连接时读取账号资料，用于核对授权的是哪个账号。应用凭据及授权令牌保存在持有人 Mac 的钥匙串中，用于访问 Pinterest 和更新授权。</li>
+<li>查找参考时，读取已授权画板的名称、描述和 Pin 数据，包括可取得的标题、描述、备注、图片地址、缩略图及来源链接。连接器按当前任务发起请求。</li>
+<li>应用仅申请读取权限。它不会在 Pinterest 上发布、修改或删除内容，也不会向其他使用者开放账号或画板。</li>
+</ul>
+<h2>OpenAI Codex 如何参与处理</h2>
+<p>在账号持有人请 Codex 查找或比较参考图时，相关画板信息、Pin 数据或缩略图会作为工具结果交给 OpenAI Codex，用于完成当前请求。该处理受适用的 OpenAI 条款、隐私政策及账号数据设置约束。连接器不会把 Pinterest 数据用于模型训练、微调、广告或销售，也不会将其提供给其他使用者。 <a href="https://openai.com/policies/privacy-policy/">OpenAI 隐私政策</a></p>
+<h2>保留及撤销授权</h2>
+<p>连接器按需读取 Pinterest 数据，日常接入未启用画板批量下载和独立图像归档。应用凭据和令牌会保留在本机钥匙串，直至删除或更换。保存在 Codex 会话中的信息依适用的 OpenAI 数据控制处理，可通过 Codex 或 ChatGPT 的会话管理功能管理。</p>
+<p>可以在 Pinterest 的关联应用设置中撤销授权，并在 macOS 钥匙串中删除此连接器保存的凭据。撤销后，连接器将无法再访问该 Pinterest 账号。对于数据查询、更正或删除请求，可以使用页首提供的邮箱联系运营者。</p>
+<footer>
+<p>由 GitHub Pages 托管。GitHub 为页面安全记录访问者的 IP 地址。 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages 数据说明</a></p>
+<p><a href="https://github.com/careerhubau-spec/pinterest-mcp">连接器上游源码</a></p>
+</footer>
+</main>
+</body>
+</html>
